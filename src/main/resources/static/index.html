@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mega Filmes HD</title>
+  <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Mega Filmes <span>HD</span></h1>
+    <nav id="menu">
+      <button data-aba="filmes" class="ativo">Filmes</button>
+      <button data-aba="clientes">Clientes</button>
+      <button data-aba="locacoes">Locacoes</button>
+      <button data-aba="relatorios" id="menu-relatorios">Relatorios</button>
+    </nav>
+    <div class="usuario">
+      <span id="usuario-nome"></span>
+      <a href="/logout">Sair</a>
+    </div>
+  </header>
+
+  <main>
+    <p id="mensagem" class="mensagem" hidden></p>
+
+    <!-- FILMES -->
+    <section id="aba-filmes" class="aba">
+      <h2>Filmes</h2>
+      <form id="busca-filmes" class="linha">
+        <input name="titulo" placeholder="Buscar por titulo">
+        <input name="genero" placeholder="Ou filtrar por genero">
+        <button type="submit">Buscar</button>
+        <button type="button" id="limpar-filmes">Limpar</button>
+      </form>
+      <form id="form-filme" class="grade admin-only">
+        <input type="hidden" name="id">
+        <input name="titulo" placeholder="Titulo" required>
+        <input name="genero" placeholder="Genero" required>
+        <input name="anoLancamento" type="number" placeholder="Ano" required>
+        <input name="valorDiaria" type="number" step="0.01" placeholder="Diaria (R$)" required>
+        <input name="copiasTotal" type="number" placeholder="Copias" required>
+        <button type="submit">Salvar filme</button>
+        <button type="button" id="cancelar-filme">Cancelar edicao</button>
+      </form>
+      <table id="tabela-filmes">
+        <thead><tr><th>Titulo</th><th>Genero</th><th>Ano</th><th>Diaria</th><th>Disponiveis</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- CLIENTES -->
+    <section id="aba-clientes" class="aba" hidden>
+      <h2>Clientes</h2>
+      <form id="busca-clientes" class="linha">
+        <input name="nome" placeholder="Buscar por nome">
+        <button type="submit">Buscar</button>
+        <button type="button" id="limpar-clientes">Limpar</button>
+      </form>
+      <form id="form-cliente" class="grade">
+        <input type="hidden" name="id">
+        <input name="nome" placeholder="Nome" required>
+        <input name="cpf" placeholder="CPF (11 numeros)" maxlength="11" required>
+        <input name="email" type="email" placeholder="E-mail">
+        <input name="telefone" placeholder="Telefone">
+        <button type="submit">Salvar cliente</button>
+        <button type="button" id="cancelar-cliente">Cancelar edicao</button>
+      </form>
+      <table id="tabela-clientes">
+        <thead><tr><th>Nome</th><th>CPF</th><th>E-mail</th><th>Telefone</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- LOCACOES -->
+    <section id="aba-locacoes" class="aba" hidden>
+      <h2>Locacoes</h2>
+      <form id="form-locacao" class="grade">
+        <select name="clienteId" required></select>
+        <select name="filmeId" required></select>
+        <input name="dias" type="number" min="1" max="30" value="3" required>
+        <button type="submit">Registrar locacao</button>
+      </form>
+      <div class="linha">
+        <label>Exibir:
+          <select id="filtro-locacoes">
+            <option value="">Todas</option>
+            <option value="ABERTA">Abertas</option>
+            <option value="DEVOLVIDA">Devolvidas</option>
+            <option value="ATRASADAS">Atrasadas</option>
+          </select>
+        </label>
+      </div>
+      <table id="tabela-locacoes">
+        <thead><tr><th>#</th><th>Cliente</th><th>Filme</th><th>Locacao</th><th>Prevista</th><th>Devolucao</th><th>Valor</th><th>Multa</th><th>Status</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- RELATORIOS -->
+    <section id="aba-relatorios" class="aba" hidden>
+      <h2>Relatorios</h2>
+      <h3>Filmes mais locados</h3>
+      <table id="tabela-mais-locados">
+        <thead><tr><th>Posicao</th><th>Filme</th><th>Locacoes</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <h3>Faturamento por periodo</h3>
+      <form id="form-faturamento" class="linha">
+        <label>De <input name="inicio" type="date" required></label>
+        <label>Ate <input name="fim" type="date" required></label>
+        <button type="submit">Consultar</button>
+      </form>
+      <table id="tabela-faturamento" hidden>
+        <thead><tr><th>Locacoes</th><th>Valor das locacoes</th><th>Multas</th><th>Total</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+target/
+dados/
+.settings/
+.project
+.classpath
+.idea/
+*.iml
+*.log

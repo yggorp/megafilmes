@@ -1,0 +1,8 @@
+# Perfil "mariadb": usa o MariaDB local. Crie o banco antes:
+#   CREATE DATABASE megafilmes CHARACTER SET utf8mb4;
+spring:
+  datasource:
+    url: jdbc:mariadb://localhost:3306/megafilmes
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: org.mariadb.jdbc.Driver

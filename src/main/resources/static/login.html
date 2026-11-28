@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mega Filmes HD - Entrar</title>
+  <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body class="tela-login">
+  <main class="cartao-login">
+    <h1>Mega Filmes <span>HD</span></h1>
+    <p class="subtitulo">Sistema de gestao da locadora</p>
+    <p id="erro" class="erro" hidden>Usuario ou senha invalidos.</p>
+    <form method="post" action="/login">
+      <label for="username">Usuario</label>
+      <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+      <label for="password">Senha</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button type="submit">Entrar</button>
+    </form>
+  </main>
+  <script>
+    if (location.search.indexOf('erro') !== -1) {
+      document.getElementById('erro').hidden = false;
+    }
+  </script>
+</body>
+</html>
